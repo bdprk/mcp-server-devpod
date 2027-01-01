@@ -500,10 +500,7 @@ func registerDevPodHandlers(server *mcp.Server) {
 			log.Printf("DEBUG: JSON parsing failed, trying text parsing. Error: %v", err)
 			fmt.Fprintf(os.Stderr, "DEBUG: JSON parsing failed, trying text parsing. Error: %v\n", err)
 			// If JSON parsing fails, try to parse the text output
-			textResult := parseTextWorkspaceList(string(output))
-			result := map[string]interface{}{
-				"workspaces": textResult,
-			}
+			result := parseTextWorkspaceList(string(output))
 			log.Printf("DEBUG: devpod_listWorkspaces returning text-parsed result: %v", result)
 			fmt.Fprintf(os.Stderr, "DEBUG: devpod_listWorkspaces returning text-parsed result: %v\n", result)
 			fmt.Printf("RESPONSE: devpod_listWorkspaces text-parsed result: %v\n", result)
@@ -665,10 +662,7 @@ func registerDevPodHandlers(server *mcp.Server) {
 			log.Printf("DEBUG: JSON parsing failed, trying text parsing. Error: %v", err)
 			fmt.Fprintf(os.Stderr, "DEBUG: JSON parsing failed, trying text parsing. Error: %v\n", err)
 			// If JSON parsing fails, try to parse the text output
-			textResult := parseTextProviderList(string(output))
-			result := map[string]interface{}{
-				"providers": textResult,
-			}
+			result := parseTextProviderList(string(output))
 			log.Printf("DEBUG: devpod_listProviders returning text-parsed result: %v", result)
 			fmt.Fprintf(os.Stderr, "DEBUG: devpod_listProviders returning text-parsed result: %v\n", result)
 			fmt.Printf("RESPONSE: devpod_listProviders text-parsed result: %v\n", result)
